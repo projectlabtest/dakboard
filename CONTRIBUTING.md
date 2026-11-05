@@ -26,8 +26,9 @@ Fixes and features follow the same path:
    - feature: `feat/<issue-number>-<short-description>`, e.g. `feat/4-docker-support`
 5. **Keep the branch focused.** One issue per branch. Put unrelated work on separate
    branches and pull requests.
-6. **Validate the change.** Run the same checks CI runs (see "Continuous integration" below),
-   and test the behavior you changed. Describe what you tested in the pull request.
+6. **Validate the change.** Compile the server (`javac --release 11 EventBoard.java`) and
+   run the same checks CI runs (see "Continuous integration" below), and test the behavior
+   you changed. Describe what you tested in the pull request.
 7. **Open a pull request into `main`.** Fill in the pull request template: link the
    issue, summarize the change, and list the testing performed. Use `Refs #<number>` in the
    pull request. Use `Closes #<number>` only when the issue author has confirmed the issue
