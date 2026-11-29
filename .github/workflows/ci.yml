@@ -21,7 +21,7 @@ jobs:
           java-version: ${{ matrix.java }}
 
       - name: Compile server
-        run: javac --release 11 DakBoard.java
+        run: javac --release 11 EventBoard.java
 
       - name: Unit tests (settings key scanner)
         run: |
@@ -33,7 +33,7 @@ jobs:
           DAKBOARD_ADMIN_PASSWORD: ci-admin-password-12345
           DAKBOARD_EDITOR_PASSWORD: ci-editor-password-12345
         run: |
-          nohup java DakBoard 8080 > server.log 2>&1 &
+          nohup java EventBoard 8080 > server.log 2>&1 &
           for i in $(seq 1 30); do
             if curl -sf http://127.0.0.1:8080/event-board/login > /dev/null; then exit 0; fi
             sleep 1

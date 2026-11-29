@@ -26,8 +26,9 @@ Fixes and features follow the same path:
    - feature: `feat/<issue-number>-<short-description>`, e.g. `feat/4-docker-support`
 5. **Keep the branch focused.** One issue per branch. Put unrelated work on separate
    branches and pull requests.
-6. **Validate the change.** Run the same checks CI runs (see "Continuous integration" below),
-   and test the behavior you changed. Describe what you tested in the pull request.
+6. **Validate the change.** Compile the server (`javac --release 11 EventBoard.java`) and
+   run the same checks CI runs (see "Continuous integration" below), and test the behavior
+   you changed. Describe what you tested in the pull request.
 7. **Open a pull request into `main`.** Fill in the pull request template: link the
    issue, summarize the change, and list the testing performed. Use `Refs #<number>` in the
    pull request. Use `Closes #<number>` only when the issue author has confirmed the issue
@@ -45,7 +46,7 @@ the local checks at the end of this section before opening a pull request.
 The workflow in `.github/workflows/ci.yml` runs on every pull request and on every push to
 `main`. It has two jobs:
 
-- **build-and-test**: compiles `DakBoard.java`, runs the settings key scanner unit test
+- **build-and-test**: compiles `EventBoard.java`, runs the settings key scanner unit test
   (`tests/SettingsKeysTest.java`), starts the server, and runs the HTTP regression script
   (`tests/settings-regression.ps1`).
 - **docker-smoke**: builds the Docker image, starts a container, and checks that the pages
@@ -54,7 +55,7 @@ The workflow in `.github/workflows/ci.yml` runs on every pull request and on eve
 To run the same checks locally:
 
 ```bash
-javac --release 11 DakBoard.java
+javac --release 11 EventBoard.java
 javac --release 11 -cp . -d . tests/SettingsKeysTest.java && java -cp . SettingsKeysTest
 ```
 
