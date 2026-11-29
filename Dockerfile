@@ -1,8 +1,8 @@
 # Build stage: compile the server with a full JDK.
 FROM eclipse-temurin:17-jdk AS build
 WORKDIR /src
-COPY DakBoard.java ./
-RUN javac --release 11 DakBoard.java
+COPY EventBoard.java ./
+RUN javac --release 11 EventBoard.java
 
 # Runtime stage: only the compiled server and the bundled assets.
 FROM eclipse-temurin:17-jre
@@ -17,4 +17,4 @@ COPY sample-events.ics settings.default.json ./
 ENV EVENT_BOARD_DATA_DIR=/data
 USER eventboard
 EXPOSE 8080
-ENTRYPOINT ["java", "DakBoard", "8080"]
+ENTRYPOINT ["java", "EventBoard", "8080"]
